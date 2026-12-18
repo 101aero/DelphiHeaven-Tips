@@ -1,0 +1,8 @@
+<p>Seleccionas el cliente A. Buscas P01 y la pantalla muestra una venta de 50 €. Si el resumen conserva los 250 € de todas las ventas, no sirve para comprobar ese filtro. El arreglo es que la lista y sus totales salgan de la misma lectura.</p>
+<h2>Qué debe hacer cada botón</h2>
+<ul><li><strong>Buscar:</strong> mantiene el cliente seleccionado y añade el filtro de producto.</li><li><strong>Mostrar ventas:</strong> borra la búsqueda, vuelve a Todos y recarga una sola vez.</li><li><strong>Abrir ticket:</strong> usa el identificador de venta, no la posición de la fila.</li></ul>
+<h2>Ejemplo de pantalla</h2>
+<table><caption>Recorrido ilustrado con datos sintéticos</caption><thead><tr><th>Vista</th><th>Filas</th><th>Unidades</th><th>Total</th></tr></thead><tbody><tr><td>Todos</td><td>4</td><td>7</td><td>250 €</td></tr><tr><td>Cliente A</td><td>2</td><td>3</td><td>75 €</td></tr><tr><td>Cliente A + producto P01</td><td>1</td><td>2</td><td>50 €</td></tr><tr><td>Sin coincidencias</td><td>0</td><td>0</td><td>0 €</td></tr></tbody></table>
+<h2>Una consulta, una lista, un resumen</h2>
+<p>La consulta SQLite combina los filtros con parámetros. Object Pascal usa una sola pasada sobre el resultado de FireDAC para formar la lista y sumar unidades e importes en céntimos enteros. Al elegir Todos se incluyen las ventas sin cliente. Este ejemplo se limita a ventas no negativas; si tu TPV contempla devoluciones, define cómo se reflejan antes de aplicar el patrón.</p>
+<p>Las siete pruebas de SQLite verifican las filas y los totales con datos sintéticos, incluido el caso de cero resultados. <a href="https://github.com/101aero/DelphiHeaven-Tips/tree/main/Delphi11-PCShop-Historial-Filtrado">Ver el código, la consulta y las pruebas reproducibles</a>.</p>
