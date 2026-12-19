@@ -1,0 +1,5 @@
+# Delphi 12: comprobar la compatibilidad de una copia antes de restaurar
+
+Complemento de Delphi 04. Valida en solo lectura el esquema mínimo histórico de PRODUCTOS y VENTAS antes de reemplazar nada. El SQL no requiere IdCliente ni tablas añadidas después. Es una comprobación de compatibilidad mínima, no una prueba de origen, integridad total ni migrabilidad.
+
+Ejecuta `python3 test_esquema.py`. Las cinco comprobaciones usan archivos sintéticos temporales. En Delphi, pasa el texto fijo de `esquema.sql` y la ruta candidata a `ComprobarEsquemaCopia`. Mantén la comprobación de integridad existente y la copia preventiva. En el Data Module, antes de cerrar o sustituir nada, valida una copia temporal controlada y utiliza ese mismo archivo para verificar migraciones antes de cualquier intercambio. No abras una base real para reproducir los tests. Esta unidad solo inspecciona el esquema; no ejecuta la restauración ni escribe sobre la base en uso.
