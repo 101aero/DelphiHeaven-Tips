@@ -3,7 +3,7 @@ WITH requerido(tabla,columna) AS (VALUES
  ('VENTAS','ID'),('VENTAS','FECHA'),('VENTAS','CODIGOPRODUCTO'),
  ('VENTAS','CANTIDAD'),('VENTAS','PRECIOUNITARIO'),('VENTAS','TOTAL')
 ), tablas AS (
- SELECT upper(name) AS nombre FROM sqlite_schema WHERE type='table'
+ SELECT upper(name) AS nombre FROM main.sqlite_master WHERE type='table'
 ), columnas AS (
  SELECT 'PRODUCTOS' AS tabla, upper(name) AS columna FROM pragma_table_info('PRODUCTOS')
  UNION ALL
