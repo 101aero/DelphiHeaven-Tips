@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS LINEAS_VENTA (
+    IdLinea INTEGER PRIMARY KEY AUTOINCREMENT,
+    IdVenta INTEGER NOT NULL,
+    CodigoProducto TEXT NOT NULL,
+    Cantidad INTEGER NOT NULL CHECK (Cantidad > 0),
+    PrecioUnitario REAL NOT NULL CHECK (PrecioUnitario >= 0),
+    TotalLinea REAL NOT NULL CHECK (TotalLinea >= 0),
+    FOREIGN KEY (IdVenta) REFERENCES VENTAS(Id)
+);
